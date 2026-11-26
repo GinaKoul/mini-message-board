@@ -1,0 +1,14 @@
+[
+  {
+    "text": "Home",
+    "page": "home",
+    "href": "/",
+    "type": "nav"
+  },
+  {
+    "text": "New Message",
+    "page": "new",
+    "href": "/new",
+    "type": "nav"
+  }
+]

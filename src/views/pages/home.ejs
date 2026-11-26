@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta name="description" content="<%= page['title'] %>">
+        <title><%= appTitle %> | <%= page["title"] %></title>
+        <link rel="stylesheet" href="../../styles/index.css" />
+        <%- include("../dependencies/global") %>
+        <%- include("../dependencies/home") %>
+    </head>
+    <body>
+        <%- include("../components/navbar", {appTitle, navLinks}) %>
+        <main class="container-sm">
+            <h1><%= page["title"] %></h1>
+            <ul>
+                <% messages.forEach((message) => { %>
+                    <%- include("../components/messageCard", {
+                        message, 
+                        cardButton: page["cardButton"],
+                    }) %>
+                <% }) %>
+            </ul>
+            <% let newMessagePage = navLinks.find((link) => link.page == "new"); 
+                if (newMessagePage) { 
+            %>
+                <a class="btn ml-auto" href="<%= newMessagePage.href %>"><%= newMessagePage.text %></a>
+            <% } %>
+        </main>
+        <%- include("../components/footer", {appCopyright}) %>
+    </body>
+</html>

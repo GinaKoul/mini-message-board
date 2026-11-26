@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="description" content="<%= page['title'] %>">
+    <title><%= appTitle %> | <%= page["title"] %></title>
+    <%- include("../dependencies/global") %>
+    <%- include("../dependencies/message") %>
+</head>
+<body>
+    <%- include("../components/navbar", {appTitle, navLinks}) %>
+    <main class="container-sm">
+        <h1><%= page["title"] %></h1>
+        <div class="card open">
+            <p><b><%= message["user"] %></b></p>
+            <p><%= message["text"] %></p>
+            <div class="row">
+                <%- include("../components/time", {date: message["added"]}) %>
+                <%- include("../components/date", {date: message["added"]}) %>
+            </div>
+        </div>
+        <% let homePage = navLinks.find((link) => link.page == "home"); 
+            if (homePage) { 
+        %>
+            <a class="btn" href="<%= homePage.href %>"><%= page['backButton'] %></a>
+        <% } %>
+    </main>
+    <%- include("../components/footer", {appCopyright}) %>
+</body>
+</html>

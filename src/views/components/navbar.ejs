@@ -1,0 +1,27 @@
+<nav>
+    <div class="container-lg">
+        <ul>
+            <% for (let i = 0; i < navLinks.length; i++) { %>
+                <li 
+                    <% if (navLinks[i].page == "home") { %> 
+                        class="logo"
+                    <% } %>
+                    >
+                    <% if (navLinks[i].page == "home") { %> 
+                        <a href="<%= navLinks[i].href %>">
+                            <span>
+                                <%= appTitle %>
+                            </span>
+                        </a>
+                    <% } else { %>
+                        <a class="btn" href="<%= navLinks[i].href %>">
+                            <span>
+                                <%= navLinks[i].text %>
+                            </span>
+                        </a> 
+                    <% } %> 
+                </li>
+            <% } %>
+        </ul>
+  </div>
+</nav>

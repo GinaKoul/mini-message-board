@@ -1,0 +1,39 @@
+ul:has(.card) {
+  padding-inline-start: 0;
+}
+
+.card {
+  max-width: fit-content;
+  list-style: none;
+  background-color: var(--primary-color);
+  color: var(--secondary-font-color);
+  padding: var(--padding-md);
+  border-radius: var(--border-radius);
+  margin-bottom: var(--margin-sm);
+}
+
+.card.preview {
+  padding: var(--padding-sm) var(--padding-md);
+  display: flex;
+  align-items: center;
+}
+
+.card.open {
+  max-width: 100%;
+}
+
+.card.preview p {
+  margin: 0;
+  padding-left: var(--padding-sm);
+  padding-right: var(--padding-md);
+}
+
+time {
+  display: inline-block;
+  font-size: 12px;
+  color: var(--grey);
+}
+
+time + time {
+  margin-left: auto;
+}

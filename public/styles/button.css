@@ -1,0 +1,41 @@
+button,
+.btn {
+  display: block;
+  max-width: fit-content;
+  background-color: var(--primary-color-light);
+  color: var(--secondary-font-color);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  padding: var(--padding-md);
+  border-radius: var(--border-radius);
+  text-decoration: none;
+  transition:
+    background-color 0.6s linear,
+    color 0.6s linear;
+}
+
+button {
+  outline: none;
+  border: none;
+}
+
+main button,
+main .btn {
+  margin-top: var(--margin-lg);
+  margin-bottom: var(--margin-lg);
+}
+
+nav a.btn {
+  background-color: var(--primary-color-light);
+}
+
+nav a.btn:hover {
+  color: var(--primary-color);
+  background-color: var(--secondary-font-color);
+}
+
+button:hover,
+.btn:hover {
+  background-color: var(--primary-color);
+  cursor: pointer;
+}

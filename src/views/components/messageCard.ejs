@@ -1,0 +1,8 @@
+<li class="card preview">
+    <%- include("time", {date: message["added"]}) %>
+    <p><%= message["text"] %></p>
+    <a class="arrow" 
+        href="<%= message['user'] %>" title="<%= cardButton %>">
+        <span>&rarr;</span>
+    </a>
+</li>

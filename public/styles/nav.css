@@ -1,0 +1,35 @@
+nav {
+  position: sticky;
+  top: 0;
+  background-color: var(--primary-color);
+  padding: var(--padding-md) 0;
+  z-index: 100;
+}
+
+nav ul {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  gap: var(--gap-sm);
+  margin: 0;
+  padding-inline-start: 0px;
+}
+
+nav li {
+  list-style: none;
+}
+
+nav a {
+  color: var(--secondary-font-color);
+  text-decoration: none;
+}
+
+.logo {
+  margin-right: auto;
+}
+
+.logo a {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--secondary-font-color);
+}

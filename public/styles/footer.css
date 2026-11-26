@@ -1,0 +1,6 @@
+footer {
+  background-color: var(--primary-color);
+  padding: var(--padding-md) 0;
+  color: var(--secondary-font-color);
+  margin-top: auto;
+}

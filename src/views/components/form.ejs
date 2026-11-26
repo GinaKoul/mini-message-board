@@ -1,0 +1,28 @@
+<form method="POST" action="/new" novalidate>
+  <h2><%= formTitle %></h2>
+  <p>Please complete all required (*) fields.</p>
+  <label for="messageUser"><%= fields["messageUser"].title %></label>
+  <input
+    type="text"
+    id="messageUser"
+    name="messageUser"
+    value="<%= validation['messageUser'].value %>"
+    placeholder="<%= fields['messageUser'].placeholder %>"
+    aria-invalid="<%= !validation['messageUser'].valid %>" 
+    aria-describedby="messageUser-error"  
+    required
+  />
+  <% if (validation['messageUser'].errors.length > 0) { %>
+    <%- include("error", {id: "messageUser-error", errors: validation['messageUser'].errors}) %>
+  <% } %>
+  <label for="messageText"> <%= fields['messageText'].title %> </label>
+  <textarea id="messageText" name="messageText" rows="4"
+    placeholder="<%= fields['messageText'].placeholder %>"
+    aria-invalid="<%= !validation['messageText'].valid %>"
+    aria-describedby="messageText-error"  
+    required><%= validation['messageText'].value%></textarea>
+    <% if (validation['messageText'].errors.length > 0) { %>
+      <%- include("error", {id: "messageText-error", errors: validation['messageText'].errors}) %>
+    <% } %>
+  <button><%= submitButton %></button>
+</form>

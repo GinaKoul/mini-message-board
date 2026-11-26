@@ -1,0 +1,26 @@
+const path = require("node:path");
+const express = require("express");
+const { messageRouter } = require("./routes/messageRouter");
+const { validationRouter } = require("./routes/validationRouter");
+const { configMiddleware } = require("./middleware/configMiddleware");
+const { navigationMiddleware } = require("./middleware/navigationMiddleware");
+
+const app = express();
+
+// Make req.body work
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, "../public")));
+
+app.set("views", path.join(__dirname, "views"));
+app.set("view engine", "ejs");
+
+app.use(configMiddleware, navigationMiddleware);
+app.use("/validate", validationRouter);
+app.use("/", messageRouter);
+
+app.use((err, req, res, next) => {
+  console.log(err);
+  res.status(err.statusCode || 500).send(err.message);
+});
+
+module.exports = app;
