@@ -7,16 +7,16 @@
     <%- include("../dependencies/new") %>
   </head>
   <body>
-    <%- include("../components/navbar", {appTitle, navLinks}) %>
+    <%- include("../partials/navbar", {appTitle, navLinks}) %>
     <main class="container-sm">
         <h1><%= page["title"] %></h1>
-        <%- include("../components/form", {
+        <%- include("../partials/form", {
           formTitle: form["title"], 
           submitButton: form["submitButton"], 
           fields: form["fields"], 
           validation: form["validation"],
         })%>
       </main>
-      <%- include("../components/footer", {appCopyright}) %>
+      <%- include("../partials/footer", {appCopyright}) %>
   </body>
 </html>

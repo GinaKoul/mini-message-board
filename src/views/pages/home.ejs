@@ -8,12 +8,12 @@
         <%- include("../dependencies/home") %>
     </head>
     <body>
-        <%- include("../components/navbar", {appTitle, navLinks}) %>
+        <%- include("../partials/navbar", {appTitle, navLinks}) %>
         <main class="container-sm">
             <h1><%= page["title"] %></h1>
             <ul>
                 <% messages.forEach((message) => { %>
-                    <%- include("../components/messageCard", {
+                    <%- include("../partials/messageCard", {
                         message, 
                         cardButton: page["cardButton"],
                     }) %>
@@ -25,6 +25,6 @@
                 <a class="btn ml-auto" href="<%= newMessagePage.href %>"><%= newMessagePage.text %></a>
             <% } %>
         </main>
-        <%- include("../components/footer", {appCopyright}) %>
+        <%- include("../partials/footer", {appCopyright}) %>
     </body>
 </html>
