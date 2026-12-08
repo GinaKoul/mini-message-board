@@ -18,7 +18,7 @@ const SQL = `
 
     CREATE TABLE IF NOT EXISTS pages (
         id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-        slug TEXT NOT NULL,
+        slug TEXT NOT NULL UNIQUE,
         title TEXT NOT NULL,
         content TEXT,
         button VARCHAR(20),

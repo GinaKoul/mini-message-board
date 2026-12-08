@@ -21,7 +21,7 @@
         <% let homePage = navLinks.find((link) => link.page == "home"); 
             if (homePage) { 
         %>
-            <a class="btn" href="<%= homePage.href %>"><%= page['backButton'] %></a>
+            <a class="btn" href="<%= homePage.href %>"><%= page['button'] %></a>
         <% } %>
     </main>
     <%- include("../partials/footer", {appCopyright}) %>

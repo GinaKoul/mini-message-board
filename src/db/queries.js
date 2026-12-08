@@ -1,5 +1,14 @@
 const pool = require("./pool");
 
+async function getPage(pageSlug) {
+  const { rows } = await pool.query(
+    "SELECT pages.id, pages.title, pages.button FROM pages WHERE pages.slug = $1 AND pages.is_published = true",
+    [pageSlug],
+  );
+
+  return rows[0];
+}
+
 async function getForm(formName) {
   const { rows } = await pool.query(
     "SELECT * FROM forms WHERE forms.name = $1",
@@ -17,6 +26,7 @@ async function getFormFields(formId) {
 }
 
 module.exports = {
+  getPage,
   getForm,
   getFormFields,
 };

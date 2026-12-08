@@ -1,5 +1,4 @@
 const db = require("../db/queries");
-const pageModel = require("../models/pageModel");
 const messageModel = require("../models/messageModel");
 const {
   createValidationResult,
@@ -8,12 +7,13 @@ const CustomNotFoundError = require("../errors/CustomNotFoundError");
 
 async function getAllMessages(req, res, next) {
   try {
-    const page = await pageModel.getPage("home");
-    const messages = await messageModel.getAllMessages();
+    const page = await db.getPage("home");
 
     if (!page) {
       throw new CustomNotFoundError("Home page not found");
     }
+
+    const messages = await messageModel.getAllMessages();
 
     if (!messages) {
       throw new CustomNotFoundError("No message found");
@@ -31,7 +31,7 @@ async function getAllMessages(req, res, next) {
 async function getMessage(req, res, next) {
   try {
     const { messageUser } = req.params;
-    const page = await pageModel.getPage("message");
+    const page = await db.getPage("message");
     const message = await messageModel.getMessageByUser(messageUser);
 
     if (!page) {
@@ -53,7 +53,7 @@ async function getMessage(req, res, next) {
 
 async function getCreateMessage(req, res, next) {
   try {
-    const page = await pageModel.getPage("new");
+    const page = await db.getPage("new");
 
     if (!page) {
       throw new CustomNotFoundError("Message page not found");
@@ -94,7 +94,7 @@ async function postMessageCreate(req, res, next) {
     const { success, validation, messageUsername, messageContent } = req.body;
 
     if (!success) {
-      const page = await pageModel.getPage("new");
+      const page = await db.getPage("new");
 
       if (!page) {
         throw new CustomNotFoundError("Message page not found");

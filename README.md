@@ -66,7 +66,6 @@ mini-message-board/\
 │ │ ├─ config.json\
 │ │ ├─ links.json\
 │ │ ├─ messages.json\
-│ │ ├─ pages.json\
 │ ├─ errors/\
 │ │ ├─ CustomNotFoundError.js\
 │ │ ├─ CustomValidationError.js\
