@@ -1,0 +1,7 @@
+<textarea id="<%= name %>" name="<%= name %>" rows="4"
+    placeholder="<%= placeholder %>"
+    aria-invalid="<%= !valid %>"
+    aria-describedby="<%= name %>-error"  
+    <% if (required) { %>
+        required
+    <% } %>><%= value %></textarea>

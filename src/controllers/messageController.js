@@ -1,3 +1,4 @@
+const db = require("../db/queries");
 const pageModel = require("../models/pageModel");
 const formModel = require("../models/formModel");
 const messageModel = require("../models/messageModel");
@@ -54,18 +55,31 @@ async function getMessage(req, res, next) {
 async function getCreateMessage(req, res, next) {
   try {
     const page = await pageModel.getPage("new");
-    let form = await formModel.getForm("newMessageForm");
-    let fields = [];
 
     if (!page) {
       throw new CustomNotFoundError("Message page not found");
     }
 
-    for (let key in form.fields) {
-      fields.push(key);
+    let form = await db.getForm("newMessage");
+
+    if (!form) {
+      throw new CustomNotFoundError("New message form not found");
     }
 
-    form.validation = createValidationResult(fields);
+    let fields = await db.getFormFields(form["id"]);
+
+    if (!fields) {
+      throw new CustomNotFoundError("New message form fields not found");
+    }
+
+    let fieldNames = [];
+
+    fields.forEach((field) => {
+      fieldNames.push(field.name);
+    });
+
+    form.fields = fields;
+    form.validation = createValidationResult(fieldNames);
 
     res.render("pages/new", {
       page,
@@ -78,16 +92,28 @@ async function getCreateMessage(req, res, next) {
 
 async function postMessageCreate(req, res, next) {
   try {
-    const { success, validation, messageText, messageUser } = req.body;
+    const { success, validation, messageUsername, messageContent } = req.body;
 
     if (!success) {
-      const page = await pagesModel.getPage("new");
-      let form = await formModel.getForm("newMessageForm");
+      const page = await pageModel.getPage("new");
 
       if (!page) {
         throw new CustomNotFoundError("Message page not found");
       }
 
+      let form = await db.getForm("newMessage");
+
+      if (!form) {
+        throw new CustomNotFoundError("New message form not found");
+      }
+
+      let fields = await db.getFormFields(form["id"]);
+
+      if (!fields) {
+        throw new CustomNotFoundError("New message form fields not found");
+      }
+
+      form.fields = fields;
       form.validation = validation;
 
       res.render("pages/new", {
@@ -97,7 +123,7 @@ async function postMessageCreate(req, res, next) {
       return;
     }
 
-    await messageModel.postMessage(messageText, messageUser, new Date());
+    await messageModel.postMessage(messageUsername, messageContent, new Date());
     res.redirect("/");
   } catch (err) {
     next(err);

@@ -16,6 +16,32 @@ const SQL = `
     ('Odin'),
     ('Peter');
 
+    CREATE TABLE IF NOT EXISTS pages (
+        id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+        slug TEXT NOT NULL,
+        title TEXT NOT NULL,
+        content TEXT,
+        button VARCHAR(20),
+        is_published BOOLEAN
+    );
+
+    INSERT INTO pages (slug, title, content, button, is_published) VALUES
+        ('home', 'Messages', NULL, 'Open', true),
+        ('message', 'Message', NULL, 'Go back', true),
+        ('new', 'Message', NULL, NULL, true);
+
+    CREATE TABLE IF NOT EXISTS navigation_items (
+        id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+        label TEXT,
+        page_id INTEGER NOT NULL REFERENCES pages(id),
+        sort_order INTEGER,
+        is_visible BOOLEAN
+    );
+
+    INSERT INTO navigation_items (label, page_id, sort_order, is_visible) VALUES
+        ('Home', 1, 1, true),
+        ('New Message', 3, 2, true); 
+
     CREATE TABLE IF NOT EXISTS messages (
         id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
         user_id INTEGER NOT NULL REFERENCES users(id),
@@ -88,36 +114,12 @@ const SQL = `
     CREATE TABLE IF NOT EXISTS form_fields (
         form_id INTEGER NOT NULL REFERENCES forms(id), 
         field_id INTEGER NOT NULL REFERENCES fields(id),
-        PRIMARY KEY (form_id, field_id)
-    );
-
-    INSERT INTO form_fields (form_id, field_id) VALUES (1, 1), (1, 2);
-
-    CREATE TABLE IF NOT EXISTS pages (
-        id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-        slug TEXT NOT NULL,
-        title TEXT NOT NULL,
-        content TEXT,
-        button VARCHAR(20),
-        is_published BOOLEAN
-    );
-
-    INSERT INTO pages (slug, title, content, button, is_published) VALUES
-        ('home', 'Messages', NULL, 'Open', true),
-        ('message', 'Message', NULL, 'Go back', true),
-        ('new', 'Message', NULL, NULL, true);
-
-    CREATE TABLE IF NOT EXISTS navigation_items (
-        id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-        label TEXT,
-        page_id INTEGER NOT NULL REFERENCES pages(id),
         sort_order INTEGER,
-        is_visible BOOLEAN
+        PRIMARY KEY (form_id, field_id),
+        UNIQUE (form_id, sort_order)
     );
 
-    INSERT INTO navigation_items (label, page_id, sort_order, is_visible) VALUES
-        ('Home', 1, 1, true),
-        ('New Message', 3, 2, true); 
+    INSERT INTO form_fields (form_id, field_id, sort_order) VALUES (1, 1, 1), (1, 2, 2);
 `;
 
 async function main() {

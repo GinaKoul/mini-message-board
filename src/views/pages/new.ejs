@@ -10,12 +10,7 @@
     <%- include("../partials/navbar", {appTitle, navLinks}) %>
     <main class="container-sm">
         <h1><%= page["title"] %></h1>
-        <%- include("../partials/form", {
-          formTitle: form["title"], 
-          submitButton: form["submitButton"], 
-          fields: form["fields"], 
-          validation: form["validation"],
-        })%>
+        <%- include("../partials/form", form)%>
       </main>
       <%- include("../partials/footer", {appCopyright}) %>
   </body>
