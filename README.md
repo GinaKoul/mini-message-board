@@ -64,7 +64,6 @@ mini-message-board/\
 │ │ ├─ validationController.js\
 │ ├─ db/\
 │ │ ├─ config.json\
-│ │ ├─ forms.json\
 │ │ ├─ links.json\
 │ │ ├─ messages.json\
 │ │ ├─ pages.json\
@@ -78,7 +77,6 @@ mini-message-board/\
 │ │ ├─ validationMiddleware.js\
 │ ├─ models/\
 │ │ ├─ configModel.js\
-│ │ ├─ formModel.js\
 │ │ ├─ linkModel.js\
 │ │ ├─ messageModel.js\
 │ │ ├─ pageModel.js\
@@ -86,14 +84,6 @@ mini-message-board/\
 │ │ ├─ messageRouter.js\
 │ │ ├─ validationRouter.js\
 │ ├─ views/\
-│ │ ├─ components/\
-│ │ │ ├─ date.ejs\
-│ │ │ ├─ error.ejs\
-│ │ │ ├─ footer.ejs\
-│ │ │ ├─ form.ejs\
-│ │ │ ├─ messageCard.ejs\
-│ │ │ ├─ navbar.ejs\
-│ │ │ ├─ time.ejs\
 │ │ ├─ dependencies/\
 │ │ │ ├─ global.ejs\
 │ │ │ ├─ home.ejs\
@@ -103,6 +93,16 @@ mini-message-board/\
 │ │ │ ├─ home.ejs\
 │ │ │ ├─ message.ejs\
 │ │ │ ├─ new.ejs\
+│ │ ├─ partials/\
+│ │ │ ├─ date.ejs\
+│ │ │ ├─ error.ejs\
+│ │ │ ├─ footer.ejs\
+│ │ │ ├─ form.ejs\
+│ │ │ ├─ input.ejs\
+│ │ │ ├─ messageCard.ejs\
+│ │ │ ├─ navbar.ejs\
+│ │ │ ├─ textarea.ejs\
+│ │ │ ├─ time.ejs\
 │ ├─ app.js\
 ├─ package-lock.json\
 ├─ package.json\
