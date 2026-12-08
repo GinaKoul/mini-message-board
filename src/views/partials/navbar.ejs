@@ -3,20 +3,20 @@
         <ul>
             <% for (let i = 0; i < navLinks.length; i++) { %>
                 <li 
-                    <% if (navLinks[i].page == "home") { %> 
+                    <% if (navLinks[i].slug == "home") { %> 
                         class="logo"
                     <% } %>
                     >
-                    <% if (navLinks[i].page == "home") { %> 
-                        <a href="<%= navLinks[i].href %>">
+                    <% if (navLinks[i].slug == "home") { %> 
+                        <a href="/">
                             <span>
                                 <%= appTitle %>
                             </span>
                         </a>
                     <% } else { %>
-                        <a class="btn" href="<%= navLinks[i].href %>">
+                        <a class="btn" href="/<%= navLinks[i].slug %>">
                             <span>
-                                <%= navLinks[i].text %>
+                                <%= navLinks[i].label %>
                             </span>
                         </a> 
                     <% } %> 

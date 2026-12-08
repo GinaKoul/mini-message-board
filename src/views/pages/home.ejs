@@ -1,27 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <meta name="description" content="<%= page['title'] %>">
-        <title><%= appTitle %> | <%= page["title"] %></title>
+        <meta name="description" content="<%= page.title %>">
+        <title><%= appTitle %> | <%= page.title %></title>
         <%- include("../dependencies/global") %>
         <%- include("../dependencies/home") %>
     </head>
     <body>
         <%- include("../partials/navbar", {appTitle, navLinks}) %>
         <main class="container-sm">
-            <h1><%= page["title"] %></h1>
+            <h1><%= page.title %></h1>
             <ul>
                 <% messages.forEach((message) => { %>
                     <%- include("../partials/messageCard", {
                         message, 
-                        cardButton: page["cardButton"],
+                        cardButton: page.cardButton,
                     }) %>
                 <% }) %>
             </ul>
-            <% let newMessagePage = navLinks.find((link) => link.page == "new"); 
+            <% let newMessagePage = navLinks.find((link) => link.slug == "new"); 
                 if (newMessagePage) { 
             %>
-                <a class="btn ml-auto" href="<%= newMessagePage.href %>"><%= newMessagePage.text %></a>
+                <a class="btn ml-auto" href="<%= newMessagePage.slug %>"><%= page.button %></a>
             <% } %>
         </main>
         <%- include("../partials/footer", {appCopyright}) %>

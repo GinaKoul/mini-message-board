@@ -9,6 +9,13 @@ async function getPage(pageSlug) {
   return rows[0];
 }
 
+async function getNavigation() {
+  const { rows } = await pool.query(
+    "SELECT nv.label, pages.slug FROM navigation_items nv JOIN pages ON nv.page_id = pages.id WHERE nv.is_visible = true ORDER BY nv.sort_order ASC",
+  );
+  return rows;
+}
+
 async function getForm(formName) {
   const { rows } = await pool.query(
     "SELECT * FROM forms WHERE forms.name = $1",
@@ -27,6 +34,7 @@ async function getFormFields(formId) {
 
 module.exports = {
   getPage,
+  getNavigation,
   getForm,
   getFormFields,
 };

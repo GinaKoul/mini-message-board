@@ -26,7 +26,7 @@ const SQL = `
     );
 
     INSERT INTO pages (slug, title, content, button, is_published) VALUES
-        ('home', 'Messages', NULL, 'Open', true),
+        ('home', 'Messages', NULL, 'New Message', true),
         ('message', 'Message', NULL, 'Go back', true),
         ('new', 'Message', NULL, NULL, true);
 

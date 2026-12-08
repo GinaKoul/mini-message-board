@@ -64,7 +64,6 @@ mini-message-board/\
 │ │ ├─ validationController.js\
 │ ├─ db/\
 │ │ ├─ config.json\
-│ │ ├─ links.json\
 │ │ ├─ messages.json\
 │ ├─ errors/\
 │ │ ├─ CustomNotFoundError.js\
@@ -76,9 +75,7 @@ mini-message-board/\
 │ │ ├─ validationMiddleware.js\
 │ ├─ models/\
 │ │ ├─ configModel.js\
-│ │ ├─ linkModel.js\
 │ │ ├─ messageModel.js\
-│ │ ├─ pageModel.js\
 │ ├─ routes/\
 │ │ ├─ messageRouter.js\
 │ │ ├─ validationRouter.js\
