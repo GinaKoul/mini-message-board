@@ -106,7 +106,6 @@ mini-message-board/\
 │ │ ├─ messageController.js\
 │ │ ├─ validationController.js\
 │ ├─ db/\
-│ │ ├─ config.json\
 │ │ ├─ cleardb.js\
 │ │ ├─ pool.js\
 │ │ ├─ populatedb.js\
@@ -120,7 +119,6 @@ mini-message-board/\
 │ │ ├─ navigationMiddleware.js\
 │ │ ├─ validationMiddleware.js\
 │ ├─ models/\
-│ │ ├─ configModel.js\
 │ ├─ routes/\
 │ │ ├─ messageRouter.js\
 │ │ ├─ validationRouter.js\

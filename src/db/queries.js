@@ -1,5 +1,13 @@
 const pool = require("./pool");
 
+async function getSettings(...settings) {
+  const { rows } = await pool.query(
+    "SELECT settings.key, settings.value FROM settings WHERE settings.key = ANY($1)",
+    [settings],
+  );
+  return rows;
+}
+
 async function getUserByUsername(username) {
   const { rows } = await pool.query(
     "SELECT users.id FROM users WHERE users.username = $1",
@@ -67,6 +75,7 @@ async function getFormFields(formId) {
 }
 
 module.exports = {
+  getSettings,
   getUserByUsername,
   postUser,
   getPage,

@@ -4,6 +4,16 @@ const { loadEnvFile } = require("node:process");
 loadEnvFile();
 
 const SQL = `
+    CREATE TABLE IF NOT EXISTS settings (
+        id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+        key TEXT NOT NULL UNIQUE,
+        value TEXT
+    );
+
+    INSERT INTO settings (key, value) VALUES
+        ('appTitle', 'Mini Message Board'),
+        ('copyright', 'Gina Koul');
+
     CREATE TABLE IF NOT EXISTS users (
         id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
         username VARCHAR(50) UNIQUE
