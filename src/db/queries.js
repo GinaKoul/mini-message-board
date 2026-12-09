@@ -1,5 +1,17 @@
 const pool = require("./pool");
 
+async function getUserByUsername(username) {
+  const { rows } = await pool.query(
+    "SELECT users.id FROM users WHERE users.username = $1",
+    [username],
+  );
+  return rows[0];
+}
+
+async function postUser(username) {
+  await pool.query("INSERT INTO users (username) VALUES ($1)", [username]);
+}
+
 async function getPage(pageSlug) {
   const { rows } = await pool.query(
     "SELECT pages.id, pages.title, pages.button FROM pages WHERE pages.slug = $1 AND pages.is_published = true",
@@ -14,6 +26,28 @@ async function getNavigation() {
     "SELECT nv.label, pages.slug FROM navigation_items nv JOIN pages ON nv.page_id = pages.id WHERE nv.is_visible = true ORDER BY nv.sort_order ASC",
   );
   return rows;
+}
+
+async function getMessages() {
+  const { rows } = await pool.query(
+    "SELECT messages.id, users.username, messages.content, messages.added FROM messages JOIN users ON messages.user_id = users.id ORDER BY messages.added ASC",
+  );
+  return rows;
+}
+
+async function getMessage(username, messageId) {
+  const { rows } = await pool.query(
+    "SELECT users.username, messages.content, messages.added FROM messages JOIN users ON messages.user_id = users.id WHERE users.username = $1 AND messages.id = $2",
+    [username, messageId],
+  );
+  return rows[0];
+}
+
+async function postMessage(userId, messageContent, messageAdded) {
+  await pool.query(
+    "INSERT INTO messages (user_id, content, added) VALUES ($1, $2, $3)",
+    [userId, messageContent, messageAdded],
+  );
 }
 
 async function getForm(formName) {
@@ -33,8 +67,13 @@ async function getFormFields(formId) {
 }
 
 module.exports = {
+  getUserByUsername,
+  postUser,
   getPage,
   getNavigation,
+  getMessages,
+  getMessage,
+  postMessage,
   getForm,
   getFormFields,
 };

@@ -39,6 +39,49 @@ This project was created to combine knowledge of Routes, Controllers and Views i
   - An empty favicon.ico file is also added to prevent GET requests related to favicon.ico file.
 - Src folder includes all the server related files.
 
+## Run this project
+
+Ensure that you are using the correct node version:
+
+```
+nvm use
+```
+
+Install all the dependencies:
+
+```
+npm install
+```
+
+Create your own PostgreSQL database.
+Save the following to your .env file
+
+```
+PORT=<port>
+
+DATABASE_HOST=<host>
+DATABASE_USER=<role_name>
+DATABASE_NAME=<database_name>
+DATABASE_PASSWORD=<role_password>
+DATABASE_PORT=<postgresql_default_port>
+DATABASE_URL=postgresql://<role_name>:<role_password>@<host>:<postgresql_default_port>/<database_name>
+```
+
+> [!WARNING]
+> Do not forget to add your .env file into .gitignore.
+
+Create necessary tables and insert initial values to database:
+
+```
+npm run populatedb
+```
+
+Run the project:
+
+```
+npm run dev
+```
+
 ## Folder structure
 
 mini-message-board/\
@@ -64,7 +107,10 @@ mini-message-board/\
 │ │ ├─ validationController.js\
 │ ├─ db/\
 │ │ ├─ config.json\
-│ │ ├─ messages.json\
+│ │ ├─ cleardb.js\
+│ │ ├─ pool.js\
+│ │ ├─ populatedb.js\
+│ │ ├─ queries.js\
 │ ├─ errors/\
 │ │ ├─ CustomNotFoundError.js\
 │ │ ├─ CustomValidationError.js\
@@ -75,7 +121,6 @@ mini-message-board/\
 │ │ ├─ validationMiddleware.js\
 │ ├─ models/\
 │ │ ├─ configModel.js\
-│ │ ├─ messageModel.js\
 │ ├─ routes/\
 │ │ ├─ messageRouter.js\
 │ │ ├─ validationRouter.js\

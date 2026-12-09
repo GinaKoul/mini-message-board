@@ -1,5 +1,4 @@
 const db = require("../db/queries");
-const messageModel = require("../models/messageModel");
 const {
   createValidationResult,
 } = require("../validator/createValidationResult");
@@ -13,11 +12,13 @@ async function getAllMessages(req, res, next) {
       throw new CustomNotFoundError("Home page not found");
     }
 
-    const messages = await messageModel.getAllMessages();
+    const messages = await db.getMessages();
 
     if (!messages) {
       throw new CustomNotFoundError("No message found");
     }
+
+    page.cardButton = "Open";
 
     res.render("pages/home", {
       page,
@@ -30,13 +31,14 @@ async function getAllMessages(req, res, next) {
 
 async function getMessage(req, res, next) {
   try {
-    const { messageUser } = req.params;
+    const { username, messageId } = req.params;
     const page = await db.getPage("message");
-    const message = await messageModel.getMessageByUser(messageUser);
 
     if (!page) {
       throw new CustomNotFoundError("Message page not found");
     }
+
+    const message = await db.getMessage(username, messageId);
 
     if (!message) {
       throw new CustomNotFoundError("Message not found");
@@ -115,14 +117,25 @@ async function postMessageCreate(req, res, next) {
       form.fields = fields;
       form.validation = validation;
 
-      res.render("pages/new", {
+      return res.render("pages/new", {
         page,
         form,
       });
-      return;
     }
 
-    await messageModel.postMessage(messageUsername, messageContent, new Date());
+    let user = await db.getUserByUsername(messageUsername);
+
+    // TODO: fix error user does not exist
+
+    if (!user) {
+      await db.postUser(messageUsername);
+      // validation.messageUsername.errors.push("User does not exist");
+      // console.log(validation.messageUsername);
+    }
+
+    const { id } = await db.getUserByUsername(messageUsername);
+
+    await db.postMessage(id, messageContent, new Date());
     res.redirect("/");
   } catch (err) {
     next(err);

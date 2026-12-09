@@ -11,8 +11,8 @@
     <main class="container-sm">
         <h1><%= page.title %></h1>
         <div class="card open">
-            <p><b><%= message.user %></b></p>
-            <p><%= message.text %></p>
+            <p><b><%= message.username %></b></p>
+            <p><%= message.content %></p>
             <div class="row">
                 <%- include("../partials/time", {date: message.added}) %>
                 <%- include("../partials/date", {date: message.added}) %>

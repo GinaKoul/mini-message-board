@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "",
   "main": "server.js",
+  "engines": {
+    "node": "22.23.5"
+  },
   "scripts": {
     "cleardb": "node src/db/cleardb.js",
     "populatedb": "node src/db/populatedb.js",
@@ -10,12 +13,11 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
-  "author": "",
+  "author": "GinaKoul",
   "license": "ISC",
   "dependencies": {
     "ejs": "^7.0.2",
     "express": "^5.3.0",
-    "pg": "^8.23.1",
-    "node": "22.23.5"
+    "pg": "^8.23.1"
   }
 }

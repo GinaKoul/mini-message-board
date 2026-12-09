@@ -1,8 +1,8 @@
 <li class="card preview">
     <%- include("time", {date: message.added}) %>
-    <p><%= message.text %></p>
+    <p><%= message.content %></p>
     <a class="arrow" 
-        href="<%= message.user %>" 
+        href="/<%= message.username %>/messages/<%= message.id %>" 
         title="<%= cardButton %>"
     >
         <span>&rarr;</span>

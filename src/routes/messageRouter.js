@@ -12,6 +12,6 @@ const messageRouter = Router();
 messageRouter.get("/", getAllMessages);
 messageRouter.get("/new", getCreateMessage);
 messageRouter.post("/new", validationMiddleware, postMessageCreate);
-messageRouter.get("/:messageUser", getMessage);
+messageRouter.get("/:username/messages/:messageId", getMessage);
 
 module.exports = { messageRouter };

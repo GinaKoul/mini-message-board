@@ -6,7 +6,7 @@ loadEnvFile();
 const SQL = `
     CREATE TABLE IF NOT EXISTS users (
         id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-        username VARCHAR(50)
+        username VARCHAR(50) UNIQUE
     );
     
     INSERT INTO users (username) VALUES 
