@@ -1,4 +1,5 @@
 const db = require("../db/queries");
+const vm = require("../models/viewModel");
 const {
   createValidationResult,
 } = require("../validator/createValidationResult");
@@ -19,7 +20,6 @@ async function getAllMessages(req, res, next) {
     }
 
     page.cardButton = "Open";
-
     res.render("pages/home", {
       page,
       messages,
@@ -55,37 +55,17 @@ async function getMessage(req, res, next) {
 
 async function getCreateMessage(req, res, next) {
   try {
-    const page = await db.getPage("new");
-
-    if (!page) {
-      throw new CustomNotFoundError("Message page not found");
-    }
-
-    let form = await db.getForm("newMessage");
-
-    if (!form) {
-      throw new CustomNotFoundError("New message form not found");
-    }
-
-    let fields = await db.getFormFields(form["id"]);
-
-    if (!fields) {
-      throw new CustomNotFoundError("New message form fields not found");
-    }
+    const viewModel = await vm.getCreateMessage();
 
     let fieldNames = [];
 
-    fields.forEach((field) => {
+    viewModel.form.fields.forEach((field) => {
       fieldNames.push(field.name);
     });
 
-    form.fields = fields;
-    form.validation = createValidationResult(fieldNames);
+    viewModel.form.validation = createValidationResult(fieldNames);
 
-    res.render("pages/new", {
-      page,
-      form,
-    });
+    res.render("pages/new", viewModel);
   } catch (err) {
     next(err);
   }
@@ -96,47 +76,26 @@ async function postMessageCreate(req, res, next) {
     const { success, validation, messageUsername, messageContent } = req.body;
 
     if (!success) {
-      const page = await db.getPage("new");
-
-      if (!page) {
-        throw new CustomNotFoundError("Message page not found");
-      }
-
-      let form = await db.getForm("newMessage");
-
-      if (!form) {
-        throw new CustomNotFoundError("New message form not found");
-      }
-
-      let fields = await db.getFormFields(form["id"]);
-
-      if (!fields) {
-        throw new CustomNotFoundError("New message form fields not found");
-      }
-
-      form.fields = fields;
-      form.validation = validation;
-
-      return res.render("pages/new", {
-        page,
-        form,
-      });
+      const viewModel = await vm.getCreateMessage();
+      viewModel.form.validation = validation;
+      return res.render("pages/new", viewModel);
     }
 
     let user = await db.getUserByUsername(messageUsername);
 
-    // TODO: fix error user does not exist
-
     if (!user) {
-      await db.postUser(messageUsername);
-      // validation.messageUsername.errors.push("User does not exist");
-      // console.log(validation.messageUsername);
+      const viewModel = await vm.getCreateMessage();
+      validation.messageUsername.errors.push(
+        "Username does not exist. Please provide another username or Sign Up",
+      );
+      viewModel.form.validation = validation;
+      return res.render("pages/new", viewModel);
     }
 
     const { id } = await db.getUserByUsername(messageUsername);
 
     await db.postMessage(id, messageContent, new Date());
-    res.redirect("/");
+    res.redirect("/?success=message");
   } catch (err) {
     next(err);
   }

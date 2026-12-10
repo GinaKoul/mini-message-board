@@ -38,7 +38,8 @@ const SQL = `
     INSERT INTO pages (slug, title, content, button, is_published) VALUES
         ('home', 'Messages', NULL, 'New Message', true),
         ('message', 'Message', NULL, 'Go back', true),
-        ('new', 'Message', NULL, NULL, true);
+        ('new', 'Message', NULL, NULL, true),
+        ('user/signup', 'Sign Up', NULL, NULL, true);
 
     CREATE TABLE IF NOT EXISTS navigation_items (
         id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
@@ -50,7 +51,8 @@ const SQL = `
 
     INSERT INTO navigation_items (label, page_id, sort_order, is_visible) VALUES
         ('Home', 1, 1, true),
-        ('New Message', 3, 2, true); 
+        ('New Message', 3, 2, true),
+        ('Sign Up', 4, 3, true); 
 
     CREATE TABLE IF NOT EXISTS messages (
         id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
@@ -75,7 +77,8 @@ const SQL = `
     );
 
     INSERT INTO forms (name, title, submit) VALUES 
-        ('newMessage', 'New Message', 'Add message');
+        ('newMessage', 'New Message', 'Add message'),
+        ('signup', 'Sign Up', 'Submit');
 
     CREATE TABLE IF NOT EXISTS field_types (
         id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
@@ -129,7 +132,10 @@ const SQL = `
         UNIQUE (form_id, sort_order)
     );
 
-    INSERT INTO form_fields (form_id, field_id, sort_order) VALUES (1, 1, 1), (1, 2, 2);
+    INSERT INTO form_fields (form_id, field_id, sort_order) VALUES 
+        (1, 1, 1), 
+        (1, 2, 2),
+        (2, 1, 1);
 `;
 
 async function main() {
@@ -148,19 +154,8 @@ async function main() {
     );
   });
 
-  try {
-    await client.connect();
-    await client.query(SQL);
-  } catch (err) {
-    console.error(
-      "Something went wrong",
-      err.position,
-      err.code,
-      err.message,
-      err.stack,
-    );
-  }
-
+  await client.connect();
+  await client.query(SQL);
   await client.end();
   console.log("done");
 }

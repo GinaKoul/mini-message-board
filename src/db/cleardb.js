@@ -4,15 +4,16 @@ const { loadEnvFile } = require("node:process");
 loadEnvFile();
 
 const SQL = `
-    DROP TABLE IF EXISTS 
-        users, 
-        messages, 
-        pages, 
-        forms, 
-        field_types, 
-        fields, 
-        form_fields, 
-        navigation_items;
+  DROP TABLE IF EXISTS
+    settings,
+    users, 
+    messages, 
+    pages, 
+    forms, 
+    field_types, 
+    fields, 
+    form_fields, 
+    navigation_items;
 `;
 
 async function main() {
@@ -23,11 +24,18 @@ async function main() {
   });
 
   client.on("error", (err) => {
-    console.error("Something went wrong", err.stack);
+    console.error(
+      "Something went wrong",
+      err.position,
+      err.code,
+      err.message,
+      err.stack,
+    );
   });
+
   await client.connect();
-  client.query(SQL);
-  client.end();
+  await client.query(SQL);
+  await client.end();
   console.log("done");
 }
 

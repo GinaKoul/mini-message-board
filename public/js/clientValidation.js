@@ -6,7 +6,7 @@ async function validate(event) {
     let response = await fetch(`/validate/${fieldName}?value=${value}`);
     let data = await response.json();
     let nextElement = event.target.nextElementSibling;
-    let nextIsError = nextElement.classList.contains("error");
+    let nextIsError = nextElement.classList.contains("alert-error");
     let errorBlock;
 
     if (data.valid) {
@@ -22,7 +22,7 @@ async function validate(event) {
         errorBlock = nextElement;
       } else {
         errorBlock = document.createElement("div");
-        errorBlock.classList.add("error");
+        errorBlock.classList.add("alert", "alert-error");
         let errorBlockId = event.target.getAttribute("aria-describedby");
         if (errorBlockId) {
           errorBlock.id = errorBlockId;

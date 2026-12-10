@@ -1,0 +1,68 @@
+:root {
+  --err-bg: #fcebec;
+  --err-color: #b42318;
+  --success-bg: #d5ebdd;
+  --success-color: #24583b;
+}
+
+.alert {
+  border-radius: var(--border-radius);
+  padding: var(--padding-md);
+}
+
+.alert-error {
+  padding-inline-start: 40px;
+  background-color: var(--err-bg);
+  color: var(--err-color);
+}
+
+.alert-success {
+  position: fixed;
+  top: 60px;
+  right: var(--padding-md);
+  background-color: var(--success-bg);
+  color: var(--success-color);
+  z-index: 200;
+  transform: translateX(calc(100% + var(--padding-md)));
+  animation-fill-mode: forwards;
+  animation: notification 3s ease-out;
+}
+
+@keyframes notification {
+  0% {
+    transform: translateX(calc(100% + var(--padding-md)));
+  }
+  4% {
+    transform: translateX(-10%);
+  }
+  8% {
+    transform: translateX(10%);
+  }
+  12% {
+    transform: translateX(-10%);
+  }
+  16% {
+    transform: translateX(10%);
+  }
+  20% {
+    transform: translateX(-10%);
+  }
+  24% {
+    transform: translateX(10%);
+  }
+  28% {
+    transform: translateX(-10%);
+  }
+  32% {
+    transform: translateX(10%);
+  }
+  36% {
+    transform: translateX(0);
+  }
+  95% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(100% + var(--padding-md)));
+  }
+}

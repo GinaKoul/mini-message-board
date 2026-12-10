@@ -1,5 +1,6 @@
 const path = require("node:path");
 const express = require("express");
+const { userRouter } = require("./routes/userRouter");
 const { messageRouter } = require("./routes/messageRouter");
 const { validationRouter } = require("./routes/validationRouter");
 const { configMiddleware } = require("./middleware/configMiddleware");
@@ -15,6 +16,7 @@ app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 
 app.use(configMiddleware, navigationMiddleware);
+app.use("/user", userRouter);
 app.use("/validate", validationRouter);
 app.use("/", messageRouter);
 

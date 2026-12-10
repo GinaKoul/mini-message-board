@@ -22,7 +22,7 @@ async function postUser(username) {
 
 async function getPage(pageSlug) {
   const { rows } = await pool.query(
-    "SELECT pages.id, pages.title, pages.button FROM pages WHERE pages.slug = $1 AND pages.is_published = true",
+    "SELECT pages.id, pages.slug, pages.title, pages.button FROM pages WHERE pages.slug = $1 AND pages.is_published = true",
     [pageSlug],
   );
 

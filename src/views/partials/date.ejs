@@ -1,12 +1,14 @@
 <time
-    datetime="<%= new Date(date).toLocaleTimeString("sv-SE", {
-        day: "numeric",
-        month: "short",
-        year: "numeric"
-    }) %>">
-    <%= new Date(date).toLocaleTimeString("sv-SE", {
-        day: "numeric",
-        month: "short",
-        year: "numeric"
-    }).replace(".", "") %>
+    datetime="<%= new Date(date).toLocaleString('sv-SE', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'Europe/Stockholm'
+    }).replace('.', '') %>">
+    <%= new Date(date).toLocaleString('sv-SE', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'Europe/Stockholm'
+    }).replace('.', '') %>
 </time>
