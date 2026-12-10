@@ -73,7 +73,7 @@ async function getCreateMessage(req, res, next) {
 
 async function postMessageCreate(req, res, next) {
   try {
-    const { success, validation, messageUsername, messageContent } = req.body;
+    const { success, validation, username, content } = req.body;
 
     if (!success) {
       const viewModel = await vm.getCreateMessage();
@@ -81,20 +81,20 @@ async function postMessageCreate(req, res, next) {
       return res.render("pages/new", viewModel);
     }
 
-    let user = await db.getUserByUsername(messageUsername);
+    let user = await db.getUserByUsername(username);
 
     if (!user) {
       const viewModel = await vm.getCreateMessage();
-      validation.messageUsername.errors.push(
+      validation.username.errors.push(
         "Username does not exist. Please provide another username or Sign Up",
       );
       viewModel.form.validation = validation;
       return res.render("pages/new", viewModel);
     }
 
-    const { id } = await db.getUserByUsername(messageUsername);
+    const { id } = await db.getUserByUsername(username);
 
-    await db.postMessage(id, messageContent, new Date());
+    await db.postMessage(id, content, new Date());
     res.redirect("/?success=message");
   } catch (err) {
     next(err);

@@ -121,8 +121,8 @@ const SQL = `
     );
 
     INSERT INTO fields (label, field_type_id, name, placeholder, required) VALUES
-        ('Username', 18, 'messageUsername', 'Isabella', true),
-        ('Message', 19, 'messageContent', 'Hi there!', true);
+        ('Username', 18, 'username', 'Isabella', true),
+        ('Message', 19, 'content', 'Hi there!', true);
 
     CREATE TABLE IF NOT EXISTS form_fields (
         form_id INTEGER NOT NULL REFERENCES forms(id), 

@@ -47,10 +47,6 @@ async function validate(event) {
 }
 
 window.addEventListener("DOMContentLoaded", () => {
-  document
-    .getElementById("messageUsername")
-    ?.addEventListener("focusout", validate);
-  document
-    .getElementById("messageContent")
-    ?.addEventListener("focusout", validate);
+  document.getElementById("username")?.addEventListener("focusout", validate);
+  document.getElementById("content")?.addEventListener("focusout", validate);
 });

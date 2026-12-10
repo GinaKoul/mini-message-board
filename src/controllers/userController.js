@@ -3,7 +3,6 @@ const vm = require("../models/viewModel");
 const {
   createValidationResult,
 } = require("../validator/createValidationResult");
-//const CustomNotFoundError = require("../errors/CustomNotFoundError");
 
 async function getSignUp(req, res, next) {
   try {
@@ -25,7 +24,7 @@ async function getSignUp(req, res, next) {
 
 async function postSignUp(req, res, next) {
   try {
-    const { success, validation, messageUsername } = req.body;
+    const { success, validation, username } = req.body;
 
     if (!success) {
       const viewModel = await vm.getSignUp();
@@ -33,17 +32,15 @@ async function postSignUp(req, res, next) {
       return res.render("pages/signup", viewModel);
     }
 
-    let user = await db.getUserByUsername(messageUsername);
+    let user = await db.getUserByUsername(username);
     if (user) {
       const viewModel = await vm.getSignUp();
-      validation.messageUsername.errors.push(
-        "Username taken. Try another username",
-      );
+      validation.username.errors.push("Username taken. Try another username");
       viewModel.form.validation = validation;
       return res.render("pages/signup", viewModel);
     }
 
-    await db.postUser(messageUsername);
+    await db.postUser(username);
     res.redirect("/?success=signup");
   } catch (err) {
     next(err);

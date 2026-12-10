@@ -1,11 +1,11 @@
 const rules = {
-  messageUsername: {
+  username: {
     type: "username",
     min: 2,
     max: 50,
     required: true,
   },
-  messageContent: {
+  content: {
     type: "text",
     min: 2,
     max: 500,
