@@ -16,9 +16,9 @@ app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 
 app.use(configMiddleware, navigationMiddleware);
-app.use("/user", userRouter);
 app.use("/validate", validationRouter);
 app.use("/", messageRouter);
+app.use("/users", userRouter);
 
 app.use((err, req, res, next) => {
   console.log(err);

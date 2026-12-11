@@ -31,14 +31,14 @@ async function getAllMessages(req, res, next) {
 
 async function getMessage(req, res, next) {
   try {
-    const { username, messageId } = req.params;
-    const page = await db.getPage("message");
+    const { userId, messageId } = req.params;
+    const page = await db.getPage("messages");
 
     if (!page) {
       throw new CustomNotFoundError("Message page not found");
     }
 
-    const message = await db.getMessage(username, messageId);
+    const message = await db.getMessage(userId, messageId);
 
     if (!message) {
       throw new CustomNotFoundError("Message not found");
@@ -95,7 +95,17 @@ async function postMessageCreate(req, res, next) {
     const { id } = await db.getUserByUsername(username);
 
     await db.postMessage(id, content, new Date());
-    res.redirect("/?success=message");
+    res.redirect("/?type=message&success=added");
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function deleteMessage(req, res, next) {
+  try {
+    const { userId, messageId } = req.params;
+    await db.deleteMessage(userId, messageId);
+    res.redirect("/?type=message&success=delete");
   } catch (err) {
     next(err);
   }
@@ -106,4 +116,5 @@ module.exports = {
   getMessage,
   getCreateMessage,
   postMessageCreate,
+  deleteMessage,
 };

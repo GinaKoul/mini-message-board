@@ -2,7 +2,7 @@
     <%- include("time", {date: message.added}) %>
     <p><%= message.content %></p>
     <a class="arrow" 
-        href="/<%= message.username %>/messages/<%= message.id %>" 
+        href="users/<%= message.user_id %>/messages/<%= message.id %>" 
         title="<%= cardButton %>"
     >
         <span>&rarr;</span>

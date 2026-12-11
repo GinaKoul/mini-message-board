@@ -37,9 +37,9 @@ const SQL = `
 
     INSERT INTO pages (slug, title, content, button, is_published) VALUES
         ('home', 'Messages', NULL, 'New Message', true),
-        ('message', 'Message', NULL, 'Go back', true),
-        ('new', 'Message', NULL, NULL, true),
-        ('user/signup', 'Sign Up', NULL, NULL, true);
+        ('messages', 'Message', NULL, 'Go back', true),
+        ('messages/new', 'Message', NULL, NULL, true),
+        ('users/signup', 'Sign Up', NULL, NULL, true);
 
     CREATE TABLE IF NOT EXISTS navigation_items (
         id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,

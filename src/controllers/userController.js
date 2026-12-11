@@ -41,7 +41,7 @@ async function postSignUp(req, res, next) {
     }
 
     await db.postUser(username);
-    res.redirect("/?success=signup");
+    res.redirect("/?type=user&success=added");
   } catch (err) {
     next(err);
   }

@@ -2,7 +2,7 @@ const db = require("../db/queries");
 const CustomNotFoundError = require("../errors/CustomNotFoundError");
 
 async function getSignUp() {
-  const page = await db.getPage("user/signup");
+  const page = await db.getPage("users/signup");
   if (!page) {
     throw new CustomNotFoundError("Sign Up page not found");
   }
@@ -23,7 +23,7 @@ async function getSignUp() {
 }
 
 async function getCreateMessage() {
-  const page = await db.getPage("new");
+  const page = await db.getPage("messages/new");
   if (!page) {
     throw new CustomNotFoundError("Message page not found");
   }

@@ -6,14 +6,18 @@ const { redirectMiddleware } = require("../middleware/redirectMiddleware");
 const messageRouter = Router();
 
 messageRouter.get("/", redirectMiddleware, messageController.getAllMessages);
-messageRouter.get("/new", messageController.getCreateMessage);
+messageRouter.get("/messages/new", messageController.getCreateMessage);
 messageRouter.post(
-  "/new",
+  "/messages/new",
   validationMiddleware,
   messageController.postMessageCreate,
 );
+messageRouter.post(
+  "/users/:userId/messages/:messageId/delete",
+  messageController.deleteMessage,
+);
 messageRouter.get(
-  "/:username/messages/:messageId",
+  "/users/:userId/messages/:messageId",
   messageController.getMessage,
 );
 

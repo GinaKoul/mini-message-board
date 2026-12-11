@@ -32,10 +32,11 @@ This project was created to combine knowledge of Routes, Controllers, Views in E
 - Use of express Router to organize routes into groups stored in routes folder. Handles GET and POST requests and attaches Controllers to route paths.
   - Featured route paths
     - /
-    - /new
-    - /:username/messages/:messageId
+    - /messages/new
+    - /users/:username/messages/:messageId/delete
+    - /users/:username/messages/:messageId
+    - /users/signup
     - /validate/:field
-    - /signup
 - Utils includes handleStorage file which exports functions readJSONfile and writeJSONfile which use fsPromises.readFile() and fsPromises.writeFile() to read and write JSON files.
 - Custom server side and client side validation.
   - Validation logic, rules and regex is included in validator folder. Validation and fieldValidation middleware use the validationResults and fieldValidationResults as helpers and then pass control to the next middleware.

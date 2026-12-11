@@ -38,15 +38,15 @@ async function getNavigation() {
 
 async function getMessages() {
   const { rows } = await pool.query(
-    "SELECT messages.id, users.username, messages.content, messages.added FROM messages JOIN users ON messages.user_id = users.id ORDER BY messages.added ASC",
+    "SELECT messages.id, messages.user_id, users.username, messages.content, messages.added FROM messages JOIN users ON messages.user_id = users.id ORDER BY messages.added ASC",
   );
   return rows;
 }
 
-async function getMessage(username, messageId) {
+async function getMessage(userId, messageId) {
   const { rows } = await pool.query(
-    "SELECT users.username, messages.content, messages.added FROM messages JOIN users ON messages.user_id = users.id WHERE users.username = $1 AND messages.id = $2",
-    [username, messageId],
+    "SELECT users.username, messages.id, messages.user_id, messages.content, messages.added FROM messages JOIN users ON messages.user_id = users.id WHERE users.id = $1 AND messages.id = $2",
+    [userId, messageId],
   );
   return rows[0];
 }
@@ -55,6 +55,13 @@ async function postMessage(userId, messageContent, messageAdded) {
   await pool.query(
     "INSERT INTO messages (user_id, content, added) VALUES ($1, $2, $3)",
     [userId, messageContent, messageAdded],
+  );
+}
+
+async function deleteMessage(userId, messageId) {
+  await pool.query(
+    "DELETE FROM messages WHERE EXISTS (SELECT users.id FROM users WHERE messages.user_id = users.id AND users.id = $1 AND messages.id = $2)",
+    [userId, messageId],
   );
 }
 
@@ -83,6 +90,7 @@ module.exports = {
   getMessages,
   getMessage,
   postMessage,
+  deleteMessage,
   getForm,
   getFormFields,
 };
