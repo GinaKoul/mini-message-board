@@ -7,6 +7,9 @@
     <%- include("../dependencies/message") %>
 </head>
 <body>
+    <% if (notification && notification.message.length > 0) { %>
+        <%- include("../partials/notification", notification) %>
+    <% } %>
     <%- include("../partials/navbar", {appTitle, navLinks}) %>
     <main class="container-sm">
         <h1><%= page.title %></h1>
@@ -20,12 +23,15 @@
         </div>
         <div class="row">
             <a class="btn" href="/"><%= page.button %></a>
+            <button type="button" class="modal-open ml-auto" modal="<%= form.name %>">Edit</button>
             <form method="POST" 
                 action="/users/<%= message.user_id %>/messages/<%= message.id %>/delete"
-                class="ml-auto">
+                class="ml-sm"
+                nostyle>
                 <button type="submit">Delete</button>
             </form>
         </div>
+        <%- include("../partials/modalEditMessage", {...form, edit}) %>
     </main>
     <%- include("../partials/footer", {copyright}) %>
 </body>

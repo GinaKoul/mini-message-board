@@ -21,8 +21,16 @@ app.use("/", messageRouter);
 app.use("/users", userRouter);
 
 app.use((err, req, res, next) => {
-  console.log(err);
-  res.status(err.statusCode || 500).send(err.message);
+  try {
+    console.log(err);
+    return res.status(err.statusCode || 500).render("pages/error", {
+      status: err.statusCode,
+      error: err.message,
+    });
+  } catch (error) {
+    console.log(error);
+    return res.status(err.statusCode || 500).send(err.message);
+  }
 });
 
 module.exports = app;

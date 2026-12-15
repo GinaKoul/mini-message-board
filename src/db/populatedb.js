@@ -78,7 +78,9 @@ const SQL = `
 
     INSERT INTO forms (name, title, submit) VALUES 
         ('newMessage', 'New Message', 'Add message'),
-        ('signup', 'Sign Up', 'Submit');
+        ('signup', 'Sign Up', 'Submit'),
+        ('editMessage', 'Edit Message', 'Save'),
+        ('deleteMessage', 'Delete Message', 'Delete');
 
     CREATE TABLE IF NOT EXISTS field_types (
         id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
@@ -135,7 +137,27 @@ const SQL = `
     INSERT INTO form_fields (form_id, field_id, sort_order) VALUES 
         (1, 1, 1), 
         (1, 2, 2),
-        (2, 1, 1);
+        (2, 1, 1),
+        (3, 2, 1);
+
+    CREATE TABLE IF NOT EXISTS notifications (
+        id INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+        type VARCHAR(25),
+        status VARCHAR(25),
+        action VARCHAR(25),
+        message TEXT,
+        UNIQUE (type, status, action)
+    );
+
+    INSERT INTO notifications (type, status, action, message) VALUES
+        ('user', 'success', 'added', 'New user created'),
+        ('message', 'success', 'added', 'Message created successfully'),
+        ('message', 'success', 'updated', 'Message successfully edited'),
+        ('message', 'success', 'deleted', 'Message deleted successfully'),
+        ('user', 'error', 'added', 'User creation failed'),
+        ('message', 'error', 'added', 'Message creation failed'),
+        ('message', 'error', 'updated', 'Message edit failed'),
+        ('message', 'error', 'deleted', 'Message deletion failed');
 `;
 
 async function main() {

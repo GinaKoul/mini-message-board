@@ -96,11 +96,14 @@ mini-message-board/\
 ├─ public/\
 │ ├─ js/\
 │ │ ├─ clientValidation.js\
+│ │ ├─ debounce.js\
+│ │ ├─ modal.js\
 │ ├─ css/\
 │ │ ├─ alert.css\
 │ │ ├─ arrow.css\
 │ │ ├─ button.css\
 │ │ ├─ card.css\
+│ │ ├─ error.css\
 │ │ ├─ footer.css\
 │ │ ├─ form.css\
 │ │ ├─ main.css\
@@ -125,19 +128,22 @@ mini-message-board/\
 │ │ ├─ configMiddleware.js\
 │ │ ├─ fieldValidationMiddleware.js\
 │ │ ├─ navigationMiddleware.js\
-│ │ ├─ redirectMiddleware.js\
+│ │ ├─ notificationMiddleware.js\
 │ │ ├─ validationMiddleware.js\
 │ ├─ models/\
+│ │ ├─ viewModel.js\
 │ ├─ routes/\
 │ │ ├─ messageRouter.js\
 │ │ ├─ userRouter.js\
 │ │ ├─ validationRouter.js\
 │ ├─ views/\
 │ │ ├─ dependencies/\
+│ │ │ ├─ error.ejs\
 │ │ │ ├─ global.ejs\
 │ │ │ ├─ home.ejs\
 │ │ │ ├─ message.ejs\
 │ │ │ ├─ new.ejs\
+│ │ │ ├─ signup.ejs\
 │ │ ├─ pages/\
 │ │ │ ├─ home.ejs\
 │ │ │ ├─ message.ejs\
@@ -150,8 +156,9 @@ mini-message-board/\
 │ │ │ ├─ form.ejs\
 │ │ │ ├─ input.ejs\
 │ │ │ ├─ messageCard.ejs\
+│ │ │ ├─ modalEditMessage.ejs\
 │ │ │ ├─ navbar.ejs\
-│ │ │ ├─ success.ejs\
+│ │ │ ├─ successNotification.ejs\
 │ │ │ ├─ textarea.ejs\
 │ │ │ ├─ time.ejs\
 │ ├─ app.js\

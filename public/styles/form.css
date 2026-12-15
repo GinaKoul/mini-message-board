@@ -1,7 +1,7 @@
 :root {
   --form-bg: #f5f7f9; /* background */
   --form-bc: #b8c4cc; /* border */
-  --form-pl: #84919d; /* placeholder */
+  --field-pl: #84919d; /* placeholder */
   --label-fs: 14px;
   --field-br: 8px;
   --field-h: 40px;
@@ -14,6 +14,12 @@ form {
   border-radius: var(--border-radius);
 }
 
+form[nostyle] {
+  background-color: inherit;
+  padding: 0;
+  border: 0;
+}
+
 label {
   display: block;
   margin-top: var(--margin-sm);
@@ -22,8 +28,8 @@ label {
   font-weight: 600;
 }
 
-label:has(+ input:required, + textarea:required):after {
-  content: " *";
+label:has(+ input:optional, + textarea:optional):after {
+  content: " (optional)";
 }
 
 input,
@@ -47,7 +53,7 @@ textarea {
 
 input::placeholder,
 textarea::placeholder {
-  color: var(--form-pl);
+  color: var(--field-pl);
 }
 
 input:invalid,

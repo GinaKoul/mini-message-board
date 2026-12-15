@@ -7,8 +7,8 @@
         <%- include("../dependencies/home") %>
     </head>
     <body>
-        <% if (success.length > 0) { %>
-            <%- include("../partials/success", {success}) %>
+        <% if (notification && notification.message.length > 0) { %>
+            <%- include("../partials/notification", notification) %>
         <% } %>
         <%- include("../partials/navbar", {appTitle, navLinks}) %>
         <main class="container-sm">

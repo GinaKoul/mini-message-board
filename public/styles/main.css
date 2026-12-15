@@ -27,6 +27,7 @@
   --gap-sm: 16px;
   --gap-md: 20px;
 
+  --container-xs: 400px;
   --container-sm: 600px;
   --container-lg: 1200px;
 
@@ -79,4 +80,8 @@ h1 {
 
 .ml-auto {
   margin-left: auto;
+}
+
+.ml-sm {
+  margin-left: var(--margin-sm);
 }

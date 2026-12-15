@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="description" content="<%= status %>" />
+    <title><%= appTitle %> | <%= status %></title>
+    <%- include("../dependencies/global") %> <%-
+    include("../dependencies/error") %>
+  </head>
+  <body>
+    <div class="error">
+      <h1><%= status %></h1>
+      <h2><%= error %></h2>
+      <a class="btn" href="/">Go Home</a>
+    </div>
+  </body>
+</html>

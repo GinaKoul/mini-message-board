@@ -1,0 +1,29 @@
+<div id="<%= name %>" class="modal-bg" <% if (edit) { %> open <% } %>>
+  <div class="modal">
+    <form method="POST" action="/<%= action %>">
+      <h2><%= title %></h2>
+      <% fields.forEach(field => { %>
+        <% 
+          let fieldObj = {
+            ...field, 
+            value: validation[field.name].value,
+            valid: validation[field.name].valid
+          }
+          if (field.element == "input") { %> 
+            <%- include("./input", fieldObj) %>
+        <% } else if (field.element == "textarea") { %> 
+            <%- include("./textarea", fieldObj) %>
+        <% } %>
+        <% if (validation[field.name].errors.length > 0) { %>
+          <%- include("error", {id: "messageUser-error", errors: validation[field.name].errors}) %>
+        <% } %>
+      <% }) %>
+      <div class="row">
+        <button type="reset" class="cancel modal-close" modal="<%= name %>">Cancel</button>
+        <button type="submit" class="ml-auto"><%= submit %></button>
+      </div>
+    </form>
+  </div>
+</div>
+<script defer src="/js/modal.js"></script>
+

@@ -32,22 +32,62 @@ async function getAllMessages(req, res, next) {
 async function getMessage(req, res, next) {
   try {
     const { userId, messageId } = req.params;
-    const page = await db.getPage("messages");
+    const viewModel = await vm.getMessage(userId, messageId);
 
-    if (!page) {
-      throw new CustomNotFoundError("Message page not found");
-    }
+    let fieldNames = [];
 
-    const message = await db.getMessage(userId, messageId);
-
-    if (!message) {
-      throw new CustomNotFoundError("Message not found");
-    }
-
-    res.render("pages/message", {
-      page,
-      message,
+    viewModel.form.fields.forEach((field) => {
+      fieldNames.push(field.name);
     });
+
+    viewModel.form.validation = createValidationResult(fieldNames);
+
+    res.render("pages/message", viewModel);
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function editMessage(req, res, next) {
+  try {
+    const { userId, messageId } = req.params;
+    const { success, validation, content } = req.body;
+
+    if (!success) {
+      const viewModel = await vm.getMessage(userId, messageId);
+      viewModel.form.validation = validation;
+      viewModel.edit = true;
+      viewModel.form.validation = validation;
+
+      const notification = await db.getNotification(
+        "message",
+        "error",
+        "updated",
+      );
+
+      viewModel.notification = {
+        status: notification?.status ?? "",
+        message: notification?.message ?? "",
+      };
+
+      return res.render("pages/message", viewModel);
+    }
+
+    await db.putMessage(userId, messageId, content);
+
+    return res.redirect("/?type=message&status=success&action=updated");
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function deleteMessage(req, res, next) {
+  try {
+    const { userId, messageId } = req.params;
+    await db.deleteMessage(userId, messageId);
+    return res
+      .status(204)
+      .redirect("/?type=message&status=success&action=deleted");
   } catch (err) {
     next(err);
   }
@@ -65,7 +105,7 @@ async function getCreateMessage(req, res, next) {
 
     viewModel.form.validation = createValidationResult(fieldNames);
 
-    res.render("pages/new", viewModel);
+    return res.render("pages/new", viewModel);
   } catch (err) {
     next(err);
   }
@@ -88,24 +128,13 @@ async function postMessageCreate(req, res, next) {
       validation.username.errors.push(
         "Username does not exist. Please provide another username or Sign Up",
       );
-      viewModel.form.validation = validation;
       return res.render("pages/new", viewModel);
     }
 
     const { id } = await db.getUserByUsername(username);
 
     await db.postMessage(id, content, new Date());
-    res.redirect("/?type=message&success=added");
-  } catch (err) {
-    next(err);
-  }
-}
-
-async function deleteMessage(req, res, next) {
-  try {
-    const { userId, messageId } = req.params;
-    await db.deleteMessage(userId, messageId);
-    res.redirect("/?type=message&success=delete");
+    res.status(201).redirect("/?type=message&status=success&action=added");
   } catch (err) {
     next(err);
   }
@@ -116,5 +145,6 @@ module.exports = {
   getMessage,
   getCreateMessage,
   postMessageCreate,
+  editMessage,
   deleteMessage,
 };

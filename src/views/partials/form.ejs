@@ -1,6 +1,5 @@
 <form method="POST" action="/<%= action %>">
   <h2><%= title %></h2>
-  <p>Please complete all required (*) fields.</p>
   <% fields.forEach(field => { %>
     <label for="<%= field.name %>"><%= field.label %></label>
     <% 
@@ -18,5 +17,5 @@
       <%- include("error", {id: "messageUser-error", errors: validation[field.name].errors}) %>
     <% } %>
   <% }) %>
-  <button><%= submit %></button>
+  <button type="submit"><%= submit %></button>
 </form>

@@ -11,18 +11,24 @@
 }
 
 .alert-error {
-  padding-inline-start: 40px;
   background-color: var(--err-bg);
   color: var(--err-color);
 }
 
 .alert-success {
+  background-color: var(--success-bg);
+  color: var(--success-color);
+}
+
+.alert-error:not(.notification) {
+  padding-inline-start: 40px;
+}
+
+.notification {
   position: fixed;
   top: 60px;
   right: var(--padding-md);
-  background-color: var(--success-bg);
-  color: var(--success-color);
-  z-index: 200;
+  z-index: 2000;
   transform: translateX(calc(100% + var(--padding-md)));
   animation-fill-mode: forwards;
   animation: notification 3s ease-out;

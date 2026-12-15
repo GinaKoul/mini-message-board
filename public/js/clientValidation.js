@@ -1,3 +1,5 @@
+import debounce from "./debounce.js";
+
 async function validate(event) {
   try {
     const fieldName = event.target.name;
@@ -47,6 +49,10 @@ async function validate(event) {
 }
 
 window.addEventListener("DOMContentLoaded", () => {
-  document.getElementById("username")?.addEventListener("focusout", validate);
-  document.getElementById("content")?.addEventListener("focusout", validate);
+  document
+    .getElementById("username")
+    ?.addEventListener("input", (e) => debounce(e, validate));
+  document
+    .getElementById("content")
+    ?.addEventListener("input", (e) => debounce(e, validate));
 });

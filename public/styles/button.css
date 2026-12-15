@@ -39,3 +39,15 @@ button:hover,
   background-color: var(--primary-color);
   cursor: pointer;
 }
+
+.cancel {
+  background-color: inherit;
+  border: 1px solid var(--primary-font-color);
+  border-radius: var(--border-radius);
+  color: var(--primary-font-color);
+}
+
+.cancel:hover {
+  background-color: var(--primary-font-color);
+  color: var(--secondary-font-color);
+}

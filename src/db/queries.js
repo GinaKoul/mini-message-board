@@ -58,6 +58,14 @@ async function postMessage(userId, messageContent, messageAdded) {
   );
 }
 
+async function putMessage(userId, messageId, content) {
+  const { rows } = await pool.query(
+    "UPDATE messages SET content = $3 WHERE EXISTS (SELECT users.id FROM users WHERE messages.user_id = users.id AND users.id = $1 AND messages.id = $2)",
+    [userId, messageId, content],
+  );
+  return rows[0];
+}
+
 async function deleteMessage(userId, messageId) {
   await pool.query(
     "DELETE FROM messages WHERE EXISTS (SELECT users.id FROM users WHERE messages.user_id = users.id AND users.id = $1 AND messages.id = $2)",
@@ -81,6 +89,14 @@ async function getFormFields(formId) {
   return rows;
 }
 
+async function getNotification(type, status, action) {
+  const { rows } = await pool.query(
+    "SELECT status, message FROM notifications n WHERE n.type = $1 AND n.status = $2 AND n.action = $3",
+    [type, status, action],
+  );
+  return rows[0];
+}
+
 module.exports = {
   getSettings,
   getUserByUsername,
@@ -90,7 +106,9 @@ module.exports = {
   getMessages,
   getMessage,
   postMessage,
+  putMessage,
   deleteMessage,
   getForm,
   getFormFields,
+  getNotification,
 };
