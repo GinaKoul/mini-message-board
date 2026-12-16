@@ -1,6 +1,6 @@
-# Mini Message Board using Express and EJS server side templating engine
+# Mini Message Board using Express, EJS server side templating engine and PostgreSQL
 
-## Simple message board project. Allows you to view a list of messages, open a message, create a new message and create a new user. Features both server side and client side validation.
+## Simple message board project. Allows you to view a list of messages, create a new message, open a message, edit a message, delete a message and create a new user. Features both server side and client side validation.
 
 This project was created to combine knowledge of Routes, Controllers, Views in Express.js and PostgreSQL database integration and follows the basic principles of the MVC pattern. It features the following:
 
